@@ -31,13 +31,22 @@ h1.title{margin:0;font-size:clamp(34px,8vw,76px);letter-spacing:2px;font-style:i
 #scrIntro{padding:0;gap:0;justify-content:flex-end}
 #introArt{position:absolute;inset:0;background-size:cover;background-position:center;image-rendering:pixelated}
 #introArt::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,2,16,.25),rgba(6,2,16,0) 45%,rgba(6,2,16,.82) 78%)}
-#introSprite{position:absolute;left:4%;bottom:6%;width:min(58vh,430px);height:min(58vh,430px);background-repeat:no-repeat;background-size:400% 400%;background-position:100% 100%;image-rendering:pixelated;filter:drop-shadow(0 18px 14px rgba(0,0,0,.65))}
+#introSprite{position:absolute;left:4%;bottom:2.5%;width:min(58vh,430px);height:min(58vh,430px);background-repeat:no-repeat;background-size:400% 400%;background-position:100% 100%;image-rendering:pixelated;filter:drop-shadow(0 18px 14px rgba(0,0,0,.65))}
+#introShadow{position:absolute;left:9%;bottom:2%;width:min(38vh,280px);height:26px;background:radial-gradient(ellipse at center,rgba(0,0,0,.65),rgba(0,0,0,0) 70%);border-radius:50%}
 #introCard{position:relative;z-index:2;margin-left:auto;width:min(520px,58vw);max-height:100%;overflow:auto;text-align:left;padding:20px 26px calc(16px + env(safe-area-inset-bottom))}
 #introName{margin:0;font-size:clamp(30px,6vw,54px);font-style:italic;line-height:1;color:#ffd23f;text-shadow:3px 3px 0 #c21807,5px 5px 0 rgba(0,0,0,.55)}
 #introStyle{color:#7dd7ff;font-weight:bold;margin:6px 0 10px;font-size:clamp(13px,2.4vw,18px)}
 #introStory{color:#fff;font-size:clamp(14px,2.6vw,19px);line-height:1.5;text-shadow:1px 1px 3px #000;margin:0 0 10px}
 #introMotive{color:#ffe9b0;font-weight:bold;font-size:clamp(13px,2.4vw,17px);line-height:1.45;margin:0 0 14px}
 #introBtns{display:flex;gap:10px;flex-wrap:wrap}
+#introSpeech{background:rgba(255,250,238,.96);color:#241040;font-weight:bold;border:3px solid #1a0b2e;border-radius:14px;padding:10px 14px;font-size:clamp(14px,2.6vw,19px);line-height:1.4;margin:0 0 14px;max-width:460px}
+#introSpeech b{color:#c21807}
+@media (max-height:820px){
+ #introName{font-size:40px}
+ #introStory{font-size:15.5px;line-height:1.4}
+ #introSpeech{font-size:15.5px;padding:8px 12px;margin-bottom:10px}
+ #introCard{padding-top:12px}
+}
 @media (max-height:500px){
  #introName{font-size:36px}
  #introStyle{margin:3px 0 6px;font-size:14px}
@@ -74,6 +83,8 @@ body.fighting #controls{display:flex}
 #btnPause{position:absolute;top:8px;right:10px;z-index:7;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(24,12,48,.55);color:#fff;font-weight:bold;display:none}
 body.fighting #btnPause{display:block}
 #endArt{position:absolute;inset:0;background-size:cover;background-position:center;image-rendering:pixelated}
+#endLogo{position:absolute;left:50%;top:4%;transform:translateX(-50%);width:min(300px,52vw);max-height:24vh;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.7))}
+#endArt{background-repeat:no-repeat}
 #endSprite{position:absolute;left:50%;bottom:19%;width:min(52vh,340px);height:min(52vh,340px);transform:translateX(-50%);background-repeat:no-repeat;background-size:400% 400%;image-rendering:pixelated;filter:drop-shadow(0 14px 10px rgba(0,0,0,.55))}
 #endBox{position:relative;z-index:2;width:100%;background:linear-gradient(180deg,rgba(8,3,18,.25),rgba(8,3,18,.94) 38%);padding:34px 18px calc(14px + env(safe-area-inset-bottom));text-align:center}
 #endTitle{font-size:clamp(20px,4.6vw,34px);font-weight:bold;font-style:italic;color:#ffd23f;text-shadow:2px 2px 0 #c21807,3px 3px 0 rgba(0,0,0,.6)}
@@ -170,6 +181,7 @@ body.fighting #btnPause{display:block}
         <button id="btnFsHome" class="fsbtn">⛶ TELA CHEIA</button>
         <button id="btnSoundHome" class="smallbtn">🔊 SOM: LIGADO</button>
         <button id="btnHowHome" class="smallbtn">COMO JOGAR</button>
+        <button id="btnReverFinal" class="smallbtn" style="display:none">★ REVER FINAL</button>
       </div>
       <div id="howPanel" class="hidden">
       <div class="hint">Celular: botões na tela &nbsp;•&nbsp; Teclado: setas + J soco, K chute, L especial, S agachar<br>Controle Bluetooth/USB: analógico ou setas, X soco, A chute, Y especial, B defesa, Start pausa</div>
@@ -181,6 +193,7 @@ body.fighting #btnPause{display:block}
       </div>
       </div>
       <div id="records" class="combos" style="display:none"></div>
+      <div id="soundHint" class="subtitle" style="display:none">🔊 Toque na tela para ligar o som</div>
     </div>
 
     <div id="scrSelect" class="overlay hidden">
@@ -191,7 +204,7 @@ body.fighting #btnPause{display:block}
     </div>
 
     <div id="scrEnding" class="overlay hidden" style="padding:0;gap:0;justify-content:flex-end">
-      <div id="endArt"><div id="endSprite"></div></div>
+      <div id="endArt"><div id="endSprite"></div><img id="endLogo" src="logo.png" alt="Alpha Strike" style="display:none"></div>
       <div id="endBox">
         <div id="endTitle"></div>
         <div id="endText"></div>
@@ -202,12 +215,13 @@ body.fighting #btnPause{display:block}
     </div>
 
     <div id="scrIntro" class="overlay hidden">
-      <div id="introArt"><div id="introSprite"></div></div>
+      <div id="introArt"><div id="introShadow"></div><div id="introSprite"></div></div>
       <div id="introCard">
         <h1 id="introName"></h1>
         <div id="introStyle"></div>
         <p id="introStory"></p>
         <p id="introMotive"></p>
+        <p id="introSpeech"></p>
         <div id="introBtns">
           <button id="btnIntroFight" class="bigbtn">LUTAR ▶</button>
           <button id="btnIntroSkip" class="smallbtn">PULAR</button>
@@ -258,7 +272,7 @@ function resizeCanvas(){
  cv.width=Math.round(vw*VIEW.dpr);cv.height=Math.round(vh*VIEW.dpr);
  VIEW.w=vw;VIEW.h=vh;VIEW.camOx=undefined;
 }
-window.addEventListener('resize',resizeCanvas);
+window.addEventListener('resize',()=>{resizeCanvas();if(screen==='ending')renderEnding();});
 window.addEventListener('orientationchange',()=>setTimeout(resizeCanvas,60));
 const W=960,H=540,GROUND=470;
 const $=id=>document.getElementById(id);
@@ -267,17 +281,17 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 
 /* ---------- lutadores (dados) ---------- */
 const CHARS=[
- {id:0,name:'RAFAEL',nick:'“FAÍSCA”',style:'karate',sprite:'rafael',skin:'#e8b08a',skinD:'#c98a5e',hair:'#1c1410',top:'#1d2f6e',topD:'#101c44',pants:'#17171f',belt:'#ffd23f',accent:'#ffe45c',speed:4.6,power:1.0,hp:100,scale:1,specialName:'ONDA DO PUNHO',specialKind:'projectile',specialDmg:13,desc:'Karatê equilibrado, luvas vermelhas',story:'Rafael treinou karatê a vida inteira numa academia simples do bairro. Quando Viktor comprou o prédio e ameaçou fechar a academia, ele entrou no Alpha Strike para pagar a dívida e salvar o lugar onde aprendeu a lutar.',motive:'Motivo: salvar a academia e provar que disciplina vence dinheiro.',taunt:'Pode vir. Minha faísca já acendeu.',winLine:'A rua respeita quem treina.',stats:'Velocidade ★★★ · Força ★★'},
- {id:1,name:'AYANA',nick:'',style:'capoeira',sprite:'ayana',skin:'#7a4a2b',skinD:'#5d3720',hair:'#120c08',top:'#1fae54',topD:'#0f6b32',pants:'#f2ead8',belt:'#ffd23f',accent:'#7dff9a',speed:4.9,power:1.05,hp:100,scale:1,specialName:'RODA DE FOGO',specialKind:'spin',specialDmg:13,desc:'Capoeira rápida, ginga constante',story:'Ayana aprendeu capoeira na roda da praça, com os mestres da rua. Viktor proibiu a roda e tomou a praça para o torneio dele. Ela entrou no Alpha Strike para retomar o espaço do povo, no ritmo do berimbau.',motive:'Motivo: libertar a praça e defender a roda de capoeira.',taunt:'Entra na roda... se acompanhar o ritmo.',winLine:'A ginga venceu de novo!',stats:'Velocidade ★★★★ · Força ★★'},
- {id:2,name:'BRUNO',nick:'“MURALHA”',style:'wrestling',sprite:'bruno',skin:'#e0a878',skinD:'#b87f52',hair:'#241610',top:'#22222e',topD:'#14141c',pants:'#22222e',belt:'#ff8a1e',accent:'#ff8a1e',speed:3.4,power:1.3,hp:125,scale:1.1,specialName:'AGARRÃO DA MURALHA',specialKind:'grab',specialDmg:17,specialRange:158,desc:'Luta livre gigante: agarra e joga',story:'Bruno foi o maior nome da luta livre nos galpões da cidade, até Viktor armar uma derrota e roubar seu cinturão. Sem patrocínio e cheio de dívidas, ele voltou para o Alpha Strike atrás de revanche e do prêmio.',motive:'Motivo: recuperar o cinturão, pagar as dívidas e calar Viktor.',taunt:'Tenta passar pela muralha. Tenta.',winLine:'Muralha não se atravessa!',stats:'Velocidade ★ · Força ★★★★★'},
- {id:3,name:'MEI LIN',nick:'',style:'kungfu',sprite:'mei',skin:'#f0c8a0',skinD:'#d09a6e',hair:'#120c08',top:'#c21807',topD:'#8f1205',pants:'#22222e',belt:'#ffd23f',accent:'#ff5c5c',speed:4.4,power:0.95,hp:95,scale:0.97,specialName:'REDOINHO DO BASTÃO',specialKind:'staff',specialDmg:12,specialRange:248,desc:'Kung fu com bastão, alcance longo',story:'Mei Lin guardava o templo da família há anos, treinando com o bastão do avô. Viktor quer o terreno do templo para erguer sua arena definitiva. Ela aceitou o torneio para defender a honra e a casa dos antepassados.',motive:'Motivo: proteger o templo da família e a honra do avô.',taunt:'Respire. A distância é minha aliada.',winLine:'Paciência também derruba.',stats:'Velocidade ★★★ · Alcance ★★★★★'},
- {id:4,name:'DANTE',nick:'',style:'boxe',sprite:'dante',skin:'#e8b08a',skinD:'#c98a5e',hair:'#1c1410',top:'#2d7bff',topD:'#1a4fae',pants:'#2d7bff',belt:'#fff',accent:'#7dd7ff',speed:5.0,power:0.92,hp:100,scale:0.98,specialName:'CHUVA DE SOCOS',specialKind:'flurry',specialDmg:5,specialRange:150,desc:'Boxe: socos em sequência e esquiva',story:'Dante era a promessa do boxe da cidade, mas uma lesão e apostas de Viktor acabaram com sua carreira. No Alpha Strike, ele luta pelo prêmio para recomeçar e mostrar que ainda é o punho mais rápido da noite.',motive:'Motivo: recomeçar a carreira e cobrar a dívida de Viktor.',taunt:'Você vai contar meus socos... ou cair antes?',winLine:'Velocidade, meu amigo!',stats:'Velocidade ★★★★★ · Força ★★'},
- {id:5,name:'SAKURA',nick:'',style:'taekwondo',sprite:'sakura',skin:'#f0c8a0',skinD:'#d09a6e',hair:'#1c1410',top:'#f6f2e7',topD:'#e8b7cc',pants:'#f6f2e7',belt:'#222',accent:'#ff8ac2',speed:4.8,power:1.02,hp:95,scale:0.97,specialName:'CHUTE TORNADO',specialKind:'tornado',specialDmg:13,specialRange:176,desc:'Taekwondo: chutes altos e voadoras',story:'Sakura cresceu treinando taekwondo no jardim da avó, entre cerejeiras. Viktor cercou o jardim e o transformou em palco do torneio. Ela entrou para vencer e devolver o jardim à família.',motive:'Motivo: recuperar o jardim da avó e voar mais alto que todos.',taunt:'Olha pra cima. É de lá que eu venho.',winLine:'Alto demais para você!',stats:'Velocidade ★★★★ · Chute ★★★★★'},
- {id:6,name:'VIKTOR',nick:'“O DONO DA NOITE”',style:'boss',sprite:'viktor',skin:'#d99a68',skinD:'#a96f42',hair:'#0d0a08',top:'#17121f',topD:'#0c0912',pants:'#17121f',belt:'#8a3ffc',accent:'#c99aff',speed:4.2,power:1.22,hp:155,scale:1.17,specialName:'PUNHO DA NOITE',specialKind:'dark',specialDmg:16,desc:'O dono da rua. O chefe final.',story:'Viktor, o Dono da Noite, comprou ruas, academias e dívidas da cidade inteira. Criou o Alpha Strike para humilhar os lutadores em público e ficar com tudo. Quem o derrubar leva o prêmio e a liberdade da cidade.',motive:'O chefe final: dono do torneio, da rua e das dívidas de todos.',taunt:'Esta rua tem dono. E não é você.',winLine:'A noite continua minha.',stats:'Velocidade ★★★ · Força ★★★★★'}
+ {id:0,name:'RAFAEL',nick:'“FAÍSCA”',style:'karate',sprite:'rafael',skin:'#e8b08a',skinD:'#c98a5e',hair:'#1c1410',top:'#1d2f6e',topD:'#101c44',pants:'#17171f',belt:'#ffd23f',accent:'#ffe45c',speed:4.6,power:1.0,hp:100,scale:1,specialName:'ONDA DO PUNHO',specialKind:'projectile',specialDmg:13,desc:'Karatê equilibrado, luvas vermelhas',story:'Rafael treinou karatê a vida inteira numa academia simples do bairro. Quando Viktor comprou o prédio e ameaçou fechar a academia, ele entrou no Alpha Strike para pagar a dívida e salvar o lugar onde aprendeu a lutar.',motive:'Motivo: salvar a academia e provar que disciplina vence dinheiro.',taunt:'Pode vir. Minha faísca já acendeu.',winLine:'A rua respeita quem treina.',stats:'Velocidade ★★★ · Força ★★',introLine:'A academia não fecha. Não enquanto eu estiver de pé.',shout:'ONDA DO PUNHO!',grabLine:'Sai da minha frente!',fallLine:'Argh... ainda não!',getupLine:'Levanta. De novo.'},
+ {id:1,name:'AYANA',nick:'',style:'capoeira',sprite:'ayana',skin:'#7a4a2b',skinD:'#5d3720',hair:'#120c08',top:'#1fae54',topD:'#0f6b32',pants:'#f2ead8',belt:'#ffd23f',accent:'#7dff9a',speed:4.9,power:1.05,hp:100,scale:1,specialName:'RODA DE FOGO',specialKind:'spin',specialDmg:13,desc:'Capoeira rápida, ginga constante',story:'Ayana aprendeu capoeira na roda da praça, com os mestres da rua. Viktor proibiu a roda e tomou a praça para o torneio dele. Ela entrou no Alpha Strike para retomar o espaço do povo, no ritmo do berimbau.',motive:'Motivo: libertar a praça e defender a roda de capoeira.',taunt:'Entra na roda... se acompanhar o ritmo.',winLine:'A ginga venceu de novo!',stats:'Velocidade ★★★★ · Força ★★',introLine:'A praça é do povo. E a roda volta hoje.',shout:'RODA DE FOGO!',grabLine:'Entra no ritmo!',fallLine:'Ai! Quebra não, ginga!',getupLine:'A roda continua!'},
+ {id:2,name:'BRUNO',nick:'“MURALHA”',style:'wrestling',sprite:'bruno',skin:'#e0a878',skinD:'#b87f52',hair:'#241610',top:'#22222e',topD:'#14141c',pants:'#22222e',belt:'#ff8a1e',accent:'#ff8a1e',speed:3.4,power:1.3,hp:125,scale:1.1,specialName:'AGARRÃO DA MURALHA',specialKind:'grab',specialDmg:17,specialRange:158,desc:'Luta livre gigante: agarra e joga',story:'Bruno foi o maior nome da luta livre nos galpões da cidade, até Viktor armar uma derrota e roubar seu cinturão. Sem patrocínio e cheio de dívidas, ele voltou para o Alpha Strike atrás de revanche e do prêmio.',motive:'Motivo: recuperar o cinturão, pagar as dívidas e calar Viktor.',taunt:'Tenta passar pela muralha. Tenta.',winLine:'Muralha não se atravessa!',stats:'Velocidade ★ · Força ★★★★★',introLine:'Meu cinturão. Minha revanche. Sem conversa.',shout:'AGARRÃO DA MURALHA!',grabLine:'VEM CÁ!',fallLine:'GRRR... isso não fica assim!',getupLine:'A muralha levanta!'},
+ {id:3,name:'MEI LIN',nick:'',style:'kungfu',sprite:'mei',skin:'#f0c8a0',skinD:'#d09a6e',hair:'#120c08',top:'#c21807',topD:'#8f1205',pants:'#22222e',belt:'#ffd23f',accent:'#ff5c5c',speed:4.4,power:0.95,hp:95,scale:0.97,specialName:'REDOINHO DO BASTÃO',specialKind:'staff',specialDmg:12,specialRange:248,desc:'Kung fu com bastão, alcance longo',story:'Mei Lin guardava o templo da família há anos, treinando com o bastão do avô. Viktor quer o terreno do templo para erguer sua arena definitiva. Ela aceitou o torneio para defender a honra e a casa dos antepassados.',motive:'Motivo: proteger o templo da família e a honra do avô.',taunt:'Respire. A distância é minha aliada.',winLine:'Paciência também derruba.',stats:'Velocidade ★★★ · Alcance ★★★★★',introLine:'O templo fica. Eu garanto.',shout:'REDOINHO DO BASTÃO!',grabLine:'A distância acabou.',fallLine:'Hmpf... respire.',getupLine:'Calma. E de volta.'},
+ {id:4,name:'DANTE',nick:'',style:'boxe',sprite:'dante',skin:'#e8b08a',skinD:'#c98a5e',hair:'#1c1410',top:'#2d7bff',topD:'#1a4fae',pants:'#2d7bff',belt:'#fff',accent:'#7dd7ff',speed:5.0,power:0.92,hp:100,scale:0.98,specialName:'CHUVA DE SOCOS',specialKind:'flurry',specialDmg:5,specialRange:150,desc:'Boxe: socos em sequência e esquiva',story:'Dante era a promessa do boxe da cidade, mas uma lesão e apostas de Viktor acabaram com sua carreira. No Alpha Strike, ele luta pelo prêmio para recomeçar e mostrar que ainda é o punho mais rápido da noite.',motive:'Motivo: recomeçar a carreira e cobrar a dívida de Viktor.',taunt:'Você vai contar meus socos... ou cair antes?',winLine:'Velocidade, meu amigo!',stats:'Velocidade ★★★★★ · Força ★★',introLine:'Um round de cada vez. Como nos velhos tempos.',shout:'CHUVA DE SOCOS!',grabLine:'Perto demais, amigo!',fallLine:'Ugh! Contagem não!',getupLine:'Ainda tenho fôlego!'},
+ {id:5,name:'SAKURA',nick:'',style:'taekwondo',sprite:'sakura',skin:'#f0c8a0',skinD:'#d09a6e',hair:'#1c1410',top:'#f6f2e7',topD:'#e8b7cc',pants:'#f6f2e7',belt:'#222',accent:'#ff8ac2',speed:4.8,power:1.02,hp:95,scale:0.97,specialName:'CHUTE TORNADO',specialKind:'tornado',specialDmg:13,specialRange:176,desc:'Taekwondo: chutes altos e voadoras',story:'Sakura cresceu treinando taekwondo no jardim da avó, entre cerejeiras. Viktor cercou o jardim e o transformou em palco do torneio. Ela entrou para vencer e devolver o jardim à família.',motive:'Motivo: recuperar o jardim da avó e voar mais alto que todos.',taunt:'Olha pra cima. É de lá que eu venho.',winLine:'Alto demais para você!',stats:'Velocidade ★★★★ · Chute ★★★★★',introLine:'O jardim da vovó volta pra família.',shout:'CHUTE TORNADO!',grabLine:'Voando você vai!',fallLine:'Ai! As pétalas...',getupLine:'De pé, como cerejeira!'},
+ {id:6,name:'VIKTOR',nick:'“O DONO DA NOITE”',style:'boss',sprite:'viktor',skin:'#d99a68',skinD:'#a96f42',hair:'#0d0a08',top:'#17121f',topD:'#0c0912',pants:'#17121f',belt:'#8a3ffc',accent:'#c99aff',speed:4.2,power:1.22,hp:155,scale:1.17,specialName:'PUNHO DA NOITE',specialKind:'dark',specialDmg:16,desc:'O dono da rua. O chefe final.',story:'Viktor, o Dono da Noite, comprou ruas, academias e dívidas da cidade inteira. Criou o Alpha Strike para humilhar os lutadores em público e ficar com tudo. Quem o derrubar leva o prêmio e a liberdade da cidade.',motive:'O chefe final: dono do torneio, da rua e das dívidas de todos.',taunt:'Esta rua tem dono. E não é você.',winLine:'A noite continua minha.',stats:'Velocidade ★★★ · Força ★★★★★',introLine:'Vocês lutam. Eu coleto. Simples assim.',shout:'PUNHO DA NOITE!',grabLine:'A rua cobra!',fallLine:'Impossível...',getupLine:'A noite não cai.'}
 ];
 const ATK={
- punch:{dur:22,start:6,end:13,range:118,dmg:6,push:5,stun:14,meter:9},
- kick:{dur:32,start:11,end:20,range:142,dmg:9,push:8,stun:19,meter:12},
+ punch:{dur:20,start:5,end:12,range:120,dmg:6,push:5.5,stun:15,meter:9},
+ kick:{dur:30,start:10,end:19,range:144,dmg:9,push:8.5,stun:20,meter:12},
  special:{dur:66,start:24,end:58,range:165,dmg:13,push:13,stun:30,meter:0},
  airPunch:{dur:20,start:4,end:15,range:122,dmg:5,push:6,stun:12,meter:7,air:true},
  airKick:{dur:36,start:4,end:34,range:140,dmg:11,push:11,stun:22,meter:12,air:true},
@@ -298,6 +312,8 @@ let playerChar=0, cpuChar=1, gameMode='versus', arcadeQueue=[], arcadeIdx=0, con
 let P=null, C=null, projectiles=[], particles=[], floaters=[];
 let round=1,wins=[0,0],timer=60,phase='idle',phaseT=0,announce='',announceSub='';
 let tauntStep=0;
+let speech=null; // {f,text,t,dur} balão de fala na luta
+function say(f,text,dur){if(f&&text)speech={f,text,t:0,dur:dur||150};}
 let hitstop=0,shake=0,time=0,lastTs=0,paused=false,menuFocus=0;
 let combo={who:-1,count:0,t:0};
 let comboName={text:'',t:0,who:-1};
@@ -307,7 +323,7 @@ let crowdMood='idle',crowdT=0,crowdLevel=0,crowdNext='';
 let cpuMode='on'; // on | off | block (hook de teste)
 /* recordes e títulos no aparelho */
 const REC_KEY='nightArenaRecordsV5';
-let records={bestCombo:0,streak:0,bestStreak:0,bestArcadeMs:0,titles:[]};
+let records={bestCombo:0,streak:0,bestStreak:0,bestArcadeMs:0,titles:[],lastChampion:-1};
 try{const r=JSON.parse(localStorage.getItem(REC_KEY)||'null');if(r)records=Object.assign(records,r);}catch(e){}
 let arcadeStartMs=0;
 function saveRecords(){try{localStorage.setItem(REC_KEY,JSON.stringify(records));}catch(e){}paintRecords();}
@@ -326,6 +342,9 @@ function paintRecords(){
  if(records.bestArcadeMs)parts.push('Arcade zerado em '+fmtMs(records.bestArcadeMs));
  el.textContent=parts.length?('★ '+parts.join('  •  ')+(records.titles.length?'  •  Títulos: '+records.titles.join(', '):'')):'';
  el.style.display=parts.length?'block':'none';
+ const rf=$('btnReverFinal');
+ if(rf){rf.style.display=records.lastChampion>=0?'block':'none';
+   if(records.lastChampion>=0)rf.textContent='★ REVER FINAL DE '+CHARS[records.lastChampion].name;}
 }
 let prevInp={left:false,right:false};
 function crowdReact(mood,level,dur){
@@ -341,14 +360,14 @@ function makeFighter(charId,x,face,isPlayer){
   dashT:0,dashDir:0,dashCd:0,invulnT:0,landT:0,downT:0,airAtkDone:false,
   bufQ:[],bufSpecial:-99,pressT:{punch:-99,kick:-99},seq:'',seqLastT:-99,chainStep:0,punchSide:0,kickSide:0,atkSide:0,specIntro:0,blockStartT:-99,wasBlocking:false,counterT:0,
   lastMove:'',pendingName:'',faceVis:face,squash:0,rot:0,j:null,aiScript:null,aiScriptT:0,jumpBuf:0,aiSweepCd:0,
-  throwRot:0,throwRotVel:0,grabbedBy:null,throwDmg:0,thrownBy:null,breakPresses:0,throwCd:0,durOverride:0,grabBreakAt:-1};
+  throwRot:0,throwRotVel:0,grabbedBy:null,throwDmg:0,thrownBy:null,breakPresses:0,throwCd:0,durOverride:0,grabBreakAt:-1,dashBuf:null,stunMeter:0,dizzyT:0,dizzyCd:0};
 }
 function startMatch(){
  P=makeFighter(playerChar,300,1,true);
  C=makeFighter(cpuChar,660,-1,false);
  wins=[0,0];round=1;projectiles=[];particles=[];floaters=[];combo={who:-1,count:0,t:0};
  show('fight');
- phase='taunt';phaseT=0;tauntStep=0;announce='';specFx=null;
+ phase='taunt';phaseT=0;tauntStep=0;announce='';specFx=null;speech=null;
  P.state='win';C.state='idle'; // provocação: pose + frase, pulável com qualquer golpe
 }
 function startRound(){
@@ -367,6 +386,7 @@ function show(s){
  $('scrEnding').classList.toggle('hidden',s!=='ending');
  $('scrPause').classList.toggle('hidden',!(s==='fight'&&paused));
  document.body.classList.toggle('fighting',s==='fight');
+ paintSoundHint();
  if(s==='home'||s==='select'){ // fundo vivo atrás dos menus
    P=makeFighter(playerChar,300,1,true);C=makeFighter(cpuChar===playerChar?1:cpuChar,660,-1,false);
  }
@@ -455,6 +475,7 @@ function paintSound(){
  for(const id of['btnSoundHome','btnSoundPause']){const b=document.getElementById(id);
    if(b)b.textContent=soundOn?'🔊 SOM: LIGADO':'🔇 SOM: DESLIGADO';}
  if(master)master.gain.value=soundOn?0.85:0;
+ paintSoundHint();
 }
 function toggleSound(){
  soundOn=!soundOn;
@@ -466,7 +487,7 @@ const crowdStats={unlocked:false,fired:0,lastMood:'',lastPeak:0,ambient:0,ctxSta
 function unlockAudio(){
  if(!AC){initAudio();return;}
  if(AC.state==='suspended')AC.resume();
- crowdStats.ctxState=AC.state;crowdStats.unlocked=AC.state==='running';
+ crowdStats.ctxState=AC.state;crowdStats.unlocked=AC.state==='running';paintSoundHint();
 }
 function initAudio(){
  if(AC){unlockAudio();return;}
@@ -506,7 +527,7 @@ function startAmbient(){
  crowdStats.ambient=0.012;
 }
 function tone(f0,f1,dur,type,vol,delay){
- if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(delay||0);
+ if(!AC||AC.state!=='running')return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(delay||0);
  o.type=type||'sine';o.frequency.setValueAtTime(Math.max(30,f0),t);
  o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
  g.gain.setValueAtTime(0.0001,t);
@@ -516,7 +537,7 @@ function tone(f0,f1,dur,type,vol,delay){
 }
 /* ruído filtrado com envelope: whoosh de ar e impacto seco, sem chiado digital */
 function fnoise(dur,vol,type,f0,f1,q,delay){
- if(!AC)return;const t=AC.currentTime+(delay||0);
+ if(!AC||AC.state!=='running')return;const t=AC.currentTime+(delay||0);
  const n=Math.max(1,Math.floor(AC.sampleRate*dur)),buf=AC.createBuffer(1,n,AC.sampleRate),d=buf.getChannelData(0);
  let lp=0;
  for(let i=0;i<n;i++){const w=Math.random()*2-1;lp+=0.35*(w-lp);d[i]=lp*1.6+w*0.25;}
@@ -564,11 +585,17 @@ function sfx(kind){
  else if(kind==='perfect'){tone(1180,1180,0.16,'triangle',0.18);tone(1760,1760,0.24,'triangle',0.15,0.07);fnoise(0.1,0.1,'bandpass',2600,3400,2);}
  else if(kind==='fall'){fnoise(0.2,0.30,'lowpass',700,150,0.7);thump(95,38,0.3,0.5);}
  else if(kind==='grab'){fnoise(0.16,0.22,'lowpass',600,180,0.8);thump(120,55,0.16,0.4);tone(150,90,0.18,'triangle',0.10,0.03);}
+ else if(kind==='whooshPunch'){fnoise(0.09,0.085,'bandpass',950,2400,1.7);}
+ else if(kind==='whooshKick'){fnoise(0.16,0.11,'bandpass',520,1500,1.5);}
+ else if(kind==='airHit'){fnoise(0.10,0.20,'bandpass',1300,420,1.1);thump(150,52,0.14,0.48);}
+ else if(kind==='sweepHit'){fnoise(0.16,0.24,'lowpass',800,200,0.8);thump(105,40,0.2,0.5);}
+ else if(kind==='dizzy'){for(let i=0;i<5;i++)tone(1500+((i*337)%700),1900+((i*211)%500),0.09,'sine',0.055,i*0.16);}
+ else if(kind==='landSoft'){fnoise(0.09,0.10,'lowpass',520,180,0.8);thump(90,45,0.1,0.18);}
  else if(kind==='throwWhoosh'){fnoise(0.34,0.16,'bandpass',500,1600,1.3);}
  else if(kind==='throwLand'){fnoise(0.34,0.42,'lowpass',900,110,0.7);thump(88,30,0.5,0.72);thump(60,26,0.6,0.5,0.05);}
 }
 function crowdSound(mood,level){
- if(!AC)return;
+ if(!AC||AC.state!=='running')return;
  unlockAudio();
  const t=AC.currentTime;
  const dur=mood==='ko'?3.6:(mood==='gasp'?0.85:1.7);
@@ -616,34 +643,113 @@ function crowdSound(mood,level){
  crowdStats.unlocked=AC.state==='running';
  if(mood==='ko'){for(let i=0;i<4;i++)setTimeout(()=>tone(2100+Math.random()*700,1600,0.24,'sine',0.05),250+i*320);}
 }
+/* ---------- trilhas sintetizadas por ambiente ----------
+   Leitura de cada fase e a música escolhida (detalhe no RELATORIO-V7):
+   academia Rafael = rock de treino; roda Ayana = capoeira (berimbau/atabaque/
+   agogô/pandeiro); galpão Bruno = industrial pesado; templo Mei Lin =
+   pentatônica calma e tensa com taiko; ringue Dante = jazz/funk de boxe;
+   jardim Sakura = melodia japonesa (koto) sobre pétalas; cobertura Viktor =
+   eletrônica sombria de chefe; inicial = tema heroico do torneio.
+   Apresentação e final usam a trilha do próprio lutador, em versão suave /
+   de vitória (mais lenta, melodia oitava acima com harmonia, bateria leve). */
+const mf=m=>440*Math.pow(2,(m-69)/12);
+const TRACKS={
+ home:{step:148,drums:'rock',leadType:'square',bassType:'triangle',vol:0.10,
+  bass:[33,0,33,0,36,0,33,0,29,0,29,0,31,0,31,0,33,0,33,0,36,0,38,0,40,0,38,0,36,0,31,0],
+  lead:[64,0,69,0,72,0,69,0,65,0,69,0,64,0,0,0,64,0,69,0,72,0,76,0,74,72,69,0,64,0,0,0]},
+ rafael:{step:132,drums:'rock',leadType:'square',bassType:'sawtooth',vol:0.085,
+  bass:[40,40,0,40,43,0,40,0,38,38,0,38,45,0,43,0,40,40,0,40,43,0,47,0,45,43,40,0,38,0,35,0],
+  lead:[64,0,67,64,0,69,0,67,62,0,64,62,0,59,0,0,64,0,67,64,0,71,0,69,67,0,64,0,62,0,59,0]},
+ ayana:{step:158,drums:'capoeira',leadType:'berimbau',bassType:'triangle',vol:0.10,
+  bass:[45,0,0,45,0,0,48,0,43,0,0,43,0,0,47,0,45,0,0,45,0,0,50,0,48,0,47,0,45,0,0,0],
+  lead:[57,0,60,0,57,0,64,0,55,0,59,0,57,0,0,0,57,0,60,0,64,0,67,0,64,60,57,0,55,0,57,0]},
+ bruno:{step:172,drums:'industrial',leadType:'sawtooth',bassType:'sawtooth',vol:0.10,
+  bass:[38,0,0,38,0,0,39,0,38,0,0,38,0,0,36,0,38,0,0,38,0,0,41,0,39,0,36,0,34,0,0,0],
+  lead:[62,0,0,61,0,0,62,0,58,0,0,57,0,0,0,0,62,0,0,65,0,0,64,0,61,0,58,0,57,0,0,0]},
+ mei:{step:196,drums:'temple',leadType:'pluck',bassType:'sine',vol:0.11,
+  bass:[38,0,0,0,0,0,45,0,36,0,0,0,0,0,43,0,38,0,0,0,0,0,50,0,48,0,45,0,43,0,0,0],
+  lead:[62,0,0,66,0,69,0,0,64,0,0,62,0,0,0,0,62,0,0,66,0,74,0,69,66,0,64,0,62,0,0,0]},
+ dante:{step:142,drums:'jazz',leadType:'brass',bassType:'triangle',vol:0.10,
+  bass:[46,0,50,0,53,0,50,0,44,0,48,0,51,0,48,0,46,0,50,0,53,0,57,0,55,53,50,0,48,0,46,0],
+  lead:[70,0,0,69,0,0,65,0,68,0,0,65,0,0,62,0,70,0,0,72,0,0,74,0,72,70,69,0,65,0,0,0]},
+ sakura:{step:178,drums:'sakura',leadType:'pluck',bassType:'sine',vol:0.11,
+  bass:[38,0,0,0,45,0,0,0,36,0,0,0,43,0,0,0,38,0,0,0,45,0,0,0,41,0,43,0,38,0,0,0],
+  lead:[62,0,63,0,67,0,0,63,62,0,0,58,0,60,0,0,62,0,63,0,70,0,67,0,63,0,62,0,0,0,0,0]},
+ viktor:{step:138,drums:'boss',leadType:'square',bassType:'sawtooth',vol:0.085,
+  bass:[37,37,37,37,37,37,40,37,35,35,35,35,35,35,38,35,37,37,37,37,37,37,42,40,39,37,35,34,32,0,31,0],
+  lead:[61,64,61,68,61,64,73,68,59,63,59,66,59,63,71,66,61,64,61,68,61,64,76,73,72,68,66,63,61,0,0,0]}
+};
+let musicKey='';
+function currentTrack(){
+ if(screen==='intro')return{key:'intro-'+CHARS[introChar].sprite,tr:TRACKS[CHARS[introChar].sprite],mode:'soft'};
+ if(screen==='ending')return{key:'ending-'+CHARS[endingChar].sprite,tr:TRACKS[CHARS[endingChar].sprite],mode:'ending'};
+ if((screen==='fight'||screen==='result')&&C)return{key:'stage-'+C.char.sprite,tr:TRACKS[C.char.sprite],mode:screen==='result'?'soft':'fight'};
+ return{key:'home',tr:TRACKS.home,mode:screen==='select'?'soft':'home'};
+}
+function drumHit(kind,i,intense,soft){
+ const v=soft?0.45:1;
+ if(kind==='rock'){if(i%8===0||i%8===3&&intense)thump(125,46,0.13,0.30*v);
+   if(i%8===4)fnoise(0.07,0.085*v,'bandpass',1150,620,0.9);}
+ else if(kind==='capoeira'){ // atabaque grave + agogô (dois sinos) + pandeiro leve
+   if([0,3,6,8,11,14,16,19,22,24,27,30].includes(i))thump(i%16<8?150:118,62,0.16,0.26*v);
+   if(i%4===2)tone(i%8===2?1568:1175,i%8===2?1568:1175,0.09,'triangle',0.045*v);
+   if(i%2===1)fnoise(0.035,0.028*v,'bandpass',5200,4200,1.2);}
+ else if(kind==='industrial'){if(i%16===0||i%16===10)thump(96,34,0.30,0.42*v);
+   if(i%16===8)fnoise(0.16,0.16*v,'lowpass',900,220,0.7);
+   if(i===24){tone(1244,1180,0.35,'triangle',0.05*v);tone(1866,1720,0.28,'triangle',0.035*v);}} // clang de metal
+ else if(kind==='temple'){if(i===0||i===16)thump(82,40,0.55,0.34*v); // taiko
+   if(i===24)thump(98,48,0.4,0.22*v);}
+ else if(kind==='jazz'){if(i%8===0)thump(118,50,0.12,0.24*v);
+   if(i%8===4)fnoise(0.06,0.07*v,'bandpass',1500,800,0.9); // caixa
+   if(i%2===0){tone(6200,5900,0.045,'triangle',0.020*v);} // ride discreto, sem chiado contínuo
+   if(i%16===14)fnoise(0.05,0.05*v,'bandpass',900,500,1);}
+ else if(kind==='sakura'){if(i===0||i===16)thump(92,46,0.4,0.20*v);
+   if(i===8||i===24)fnoise(0.09,0.045*v,'bandpass',700,420,1.1);} // tambor de mão
+ else if(kind==='boss'){if(i%4===0)thump(132,42,0.16,0.36*v); // four-on-the-floor
+   if(i%8===4)fnoise(0.08,0.10*v,'bandpass',1000,520,0.9);}
+}
+function leadNote(tr,m,soft,ending){
+ const f=mf(m),vol=tr.vol*(soft?0.75:1);
+ if(tr.leadType==='berimbau'){tone(f*0.94,f*1.06,0.30,'triangle',vol*1.15);tone(f*2.02,f*2.1,0.16,'sine',vol*0.4);}
+ else if(tr.leadType==='pluck'){tone(f,f,0.42,'triangle',vol*1.25);tone(f*2,f*2,0.18,'sine',vol*0.45);}
+ else if(tr.leadType==='brass'){tone(f,f*0.995,0.20,'sawtooth',vol*0.62);tone(f/2,f/2,0.20,'triangle',vol*0.5);}
+ else tone(f,f,tr.drums==='boss'?0.11:0.17,tr.leadType,vol*(tr.leadType==='square'?0.55:0.8));
+ if(ending)tone(mf(m+7),mf(m+7),0.34,'triangle',vol*0.55,0.02); // harmonia de vitória
+}
 function startMusic(){
  if(musicTimer||!AC)return;
- const bassLine=[55,55,82.4,55,65.4,65.4,98,73.4,49,49,73.4,49,58.3,58.3,87.3,65.4];
- const leadLine=[220,0,261.6,0,329.6,0,261.6,220,196,0,246.9,0,293.7,0,0,0];
  const step=()=>{
-   let tempo=196; // ms por passo
-   if(screen==='fight'&&!paused&&soundOn&&!specFx){ // música para no especial e volta com a batida
-     const lowHp=P&&C&&(P.hp<=30||C.hp<=30);
-     const finalRound=wins[0]===1&&wins[1]===1;
-     const intense=lowHp||finalRound||(C&&C.char.id===6);
-     tempo=intense?152:196;
-     const i=noteI%16,vol=intense?0.15:0.11;
-     if(i%4===0)thump(120,48,0.13,0.30);                    // bumbo
-     if(i%8===4)fnoise(0.07,0.08,'bandpass',1100,600,0.9);  // caixa
-          tone(bassLine[i],bassLine[i],0.17,'triangle',vol);     // baixo
-     if(intense&&leadLine[i])tone(leadLine[i]*2,leadLine[i]*2,0.13,'square',0.028);
-     else if(leadLine[i])tone(leadLine[i],leadLine[i],0.15,'triangle',0.045);
+   const cur=currentTrack(),tr=cur.tr;
+   if(cur.key!==musicKey){musicKey=cur.key;noteI=0;} // tema começa do início ao trocar de tela/fase
+   const soft=cur.mode==='soft'||cur.mode==='ending'||paused;
+   const intense=cur.mode==='fight'&&!paused&&P&&C&&((P.hp<=30||C.hp<=30)||(wins[0]===1&&wins[1]===1)||C.char.id===6);
+   let tempo=tr.step*(cur.mode==='ending'?1.20:cur.mode==='soft'?1.12:intense?0.93:1);
+   if(ambientGain&&AC.state==='running'){ // torcida só na luta; menus sem murmúrio
+     const target=(screen==='fight'&&!paused)?0.012:0.0;
+     if(crowdMood==='idle')ambientGain.gain.setTargetAtTime(target,AC.currentTime,0.4);
+   }
+   if(soundOn&&!specFx&&AC.state==='running'){ // música para no especial e volta com a batida
+     const i=noteI%32;
+     if(!paused||cur.mode!=='fight')drumHit(tr.drums,i,intense,soft);
+     const b=tr.bass[i];
+     if(b)tone(mf(b),mf(b),tr.step/1000*1.7,tr.bassType,tr.vol*(soft?0.8:1.15));
+     let l=tr.lead[i];
+     if(l&&!(cur.mode==='soft'&&i%2===1))leadNote(tr,cur.mode==='ending'?l+12:(intense&&tr.drums!=='boss'?l+12:l),soft,cur.mode==='ending');
      noteI++;
    }
    musicTimer=setTimeout(step,tempo);
  };
  step();
 }
+function paintSoundHint(){
+ const el=$('soundHint');if(!el)return;
+ el.style.display=(soundOn&&(!AC||AC.state!=='running')&&screen==='home')?'block':'none';
+}
 
 /* ---------- luta ---------- */
-function busy(f){return f.state==='attack'||f.state==='hurt'||f.state==='ko'||f.state==='win'||f.state==='down'||f.state==='land';}
+function busy(f){return ['attack','hurt','ko','win','down','land','dizzy'].includes(f.state);}
 function startAttack(f,kind,foe){
- if(f.state==='ko'||f.state==='down'||f.state==='hurt')return false;
+ if(['ko','down','hurt','dizzy','grabbed'].includes(f.state))return false;
  if(!f.onGround){
    if(kind==='kick')kind='airKick';else if(kind==='punch')kind='airPunch';else return false;
    if(f.airAtkDone)return false;
@@ -671,8 +777,8 @@ function startAttack(f,kind,foe){
  else if(kind==='special'&&(f.char.specialKind==='tornado')){f.vx=f.face*7.2;sfx('whoosh');}
  else if(kind==='special'&&f.char.specialKind==='grab'){f.vx=f.face*3.4;sfx('whoosh');}
  else if(kind==='throw'){f.vx=f.face*2.2;sfx('whoosh');}
- else sfx(kind==='special'?'special':'whoosh');
- if(kind==='special')addFloater(f.x,f.y-225,f.char.specialName+'!',f.char.accent);
+ else sfx(kind==='special'?'special':(['kick','strongKick','spinKick','bothBtn'].includes(kind)?'whooshKick':'whooshPunch'));
+ if(kind==='special'){addFloater(f.x,f.y-225,f.char.specialName+'!',f.char.accent);say(f,f.char.shout,120);}
  return true;
 }
 function addFloater(x,y,text,color){floaters.push({x,y,text,color,t:0});}
@@ -695,6 +801,7 @@ function applyHit(att,def,kind){
  att.meter=clamp(att.meter+data.meter,0,100);
  def.meter=clamp(def.meter+(blocking?4:7),0,100);
  const hx=def.x-def.face*28,hy=def.y-(def.crouch?100:140);
+ if(!blocking&&att.state==='grabbed'&&att.grabbedBy===def){att.state='idle';att.grabbedBy=null;att.y=GROUND;att.onGround=true;att.throwRot=0;}
  if(blocking){
    if(perfect){ // defesa no instante certo: sem dano e abre contra-ataque
      sparks(hx,hy,'#ffffff',30,7);sparks(hx,hy,'#ffd23f',22,5);
@@ -708,9 +815,13 @@ function applyHit(att,def,kind){
    if(kind==='special'||kind==='airKick')crowdReact('gasp',0.6,55);
  }else{
    const big=(kind==='special'||kind==='airKick'||FINAL_MOVES[kind]);
+   for(let si=0;si<(big?10:6);si++){const sa=si/(big?10:6)*Math.PI*2;
+     particles.push({x:hx,y:hy,vx:Math.cos(sa)*(big?7:4.6),vy:Math.sin(sa)*(big?7:4.6),t:0,life:11,color:'#ffffff',r:big?3.4:2.4,star:true});}
+   if(def.onGround)dust(def.x,big?10:5,att.face);
+   if(att.onGround&&kind!=='special')att.vx+=att.face*(big?1.6:0.9); // peso: atacante entra no golpe
    sparks(hx,hy,kind==='special'||kind==='energyPunch'?'#ffb03a':'#ffe45c',big?34:20,big?8.5:5.5);
    if(kind==='energyPunch')sparks(hx,hy,'#7dd7ff',22,7);
-   sfx(kind==='special'?'specialHit-'+att.char.specialKind:(kind==='punch'||kind==='airPunch'?'punch':'kick'));
+   sfx(kind==='special'?'specialHit-'+att.char.specialKind:kind==='sweep'?'sweepHit':(kind==='airKick'||kind==='airPunch')?'airHit':(kind==='punch'||kind==='dashPunch'||kind==='energyPunch'?'punch':'kick'));
    def.flash=6;def.stateT=0;def.hurtT=data.stun;def.squash=0.7;
    def.vx=att.face*data.push*(kind==='special'?1.7:(FINAL_MOVES[kind]||kind==='airKick'?1.45:1));
    def.seq='';def.chainStep=0;def.bufQ=[];
@@ -722,7 +833,7 @@ function applyHit(att,def,kind){
    if(((data.knockdown)||(kind==='special'&&['grab','tornado'].includes(att.char.specialKind)))&&def.hp>0){
      def.state='down';def.downT=58;def.vy=def.onGround?(kind==='special'&&att.char.specialKind==='grab'?-7.4:-4.2):def.vy;def.onGround=false;
      if(kind==='special'&&att.char.specialKind==='grab'){def.vx=att.face*15;addFloater(def.x,def.y-210,'JOGOU LONGE!','#ff8a1e');}
-     sfx('fall');shake=Math.max(shake,7);
+     sfx('fall');shake=Math.max(shake,7);say(def,def.char.fallLine,105);
      crowdReact('gasp',0.85,42);crowdNext='cheer';
    }else{
      def.state='hurt';
@@ -730,7 +841,17 @@ function applyHit(att,def,kind){
      if(kind==='special'||combo.count>=3||dmg>=11)crowdReact('cheer',kind==='special'?1:0.8,105);
      else if(kind==='airKick')crowdReact('cheer',0.75,85);
    }
-   hitstop=kind==='special'?10:(big?7:4);shake=Math.max(shake,kind==='special'?12:(big?9:5));
+   if(def.state==='dizzy')def.dizzyT=Math.min(def.dizzyT,32); // apanhar acorda mais cedo
+   else if(def.hp>0&&def.dizzyCd<=0){
+     def.stunMeter+=dmg*1.15+(combo.count>=3?2.2:0);
+     if(def.stunMeter>=36&&def.onGround&&def.state!=='down'){
+       def.stunMeter=0;def.state='dizzy';def.stateT=0;def.dizzyT=126;def.dizzyCd=900;
+       def.blocking=false;def.crouch=false;def.bufQ=[];def.seq='';def.chainStep=0;def.aiScript=null;
+       addFloater(def.x,def.y-248,'TONTO!','#ffe45c');say(def,def.char.fallLine,110);
+       sfx('dizzy');crowdReact('cheer',0.9,110);
+     }
+   }
+   hitstop=Math.max(hitstop,kind==='special'?10:(big?7:dmg>=8?5:3));shake=Math.max(shake,kind==='special'?12:(big?9:4+dmg*0.35));
    particles.push({x:hx,y:hy,vx:0,vy:0,t:0,life:16,color:counterHit?'#7dff9a':'#ffe45c',r:big?16:10,ring:true});
    if(counterHit)addFloater(hx,hy-70,'CONTRA-ATAQUE!','#7dff9a');
  }
@@ -755,6 +876,7 @@ function tryHit(att,def){
    att.durOverride=56;
    sfx('grab');shake=Math.max(shake,3);
    addFloater(att.x+att.face*40,att.y-238,bruno?'AGARRÃO DA MURALHA!':'AGARROU!',bruno?'#ff8a1e':'#ffd23f');
+   say(att,att.char.grabLine,110);
    if(att.isPlayer)throwHintDone=true;
    crowdReact('gasp',0.8,55);
    return;
@@ -777,12 +899,16 @@ function tryHit(att,def){
    return;
  }
  if(att.atkHitDone)return;
- if(dx>6&&dx<range&&heightOk&&lowOk&&def.state!=='down'){att.atkHitDone=true;applyHit(att,def,att.atk);}
+ if(dx>6&&dx<range&&heightOk&&lowOk&&!['down','ko','grabbed'].includes(def.state)){att.atkHitDone=true;applyHit(att,def,att.atk);}
 }
 function endRound(winner,loser,label){
  specFx=null;phase='roundEnd';phaseT=0;announce=label;announceSub='';
  loser.state='ko';loser.stateT=0;loser.ko=true;winner.state='win';winner.stateT=0;winner.winPose=true;
+ if(winner.onGround){winner.y=GROUND;winner.vy=0;winner.crouch=false;winner.blocking=false;}
+ if(loser.onGround){loser.y=GROUND;loser.vy=0;}
+ speech=null;winner.dizzyT=0;loser.dizzyT=0;
  wins[winner.isPlayer?0:1]++;
+ say(winner,winner.char.winLine,190);
  sfx('ko');shake=12;sparks(loser.x,loser.y-130,'#ffd23f',40,8.5);
  if(label==='K.O.!'){crowdReact('ko',1,300);
    for(let i=0;i<150;i++)confetti.push({x:Math.random()*W,y:-20-Math.random()*260,vx:(Math.random()-0.5)*1.6,
@@ -823,29 +949,40 @@ function finishMatch(){
  show('result');menuFocus=0;paintFocus();
 }
 const ENDINGS={
- 0:['A última Onda do Punho apagou o neon da rua. Viktor caiu, e o silêncio durou um segundo inteiro.','Rafael olhou as próprias mãos. Anos de treino cabiam naquele instante.','A plateia explodiu. “FAÍSCA! FAÍSCA!” ecoou entre os prédios.','Ele não comemorou com grito. Só tirou as luvas vermelhas e sorriu por baixo da barba.','Quando o sol nasceu, a rua molhada refletia um novo nome.','Rafael “Faísca”, campeão do Alpha Strike. A noite, enfim, tinha dono novo.'],
- 1:['O Giro da Roda derrubou Viktor no meio da rua. A ginga venceu a força bruta.','Ayana respirou fundo, tranças balançando, coração no ritmo do berimbau que só ela ouvia.','A plateia entrou na roda, batendo palma para a campeã.','“A rua é de quem dança nela”, ela disse, rindo.','O amanhecer pintou o asfalto de laranja e ouro.','Ayana, campeã do Alpha Strike. A noite aprendeu a gingar.'],
- 2:['O Agarrão da Muralha levantou Viktor do chão. E a rua tremeu quando ele caiu.','Bruno soltou o rugido que guardava havia anos.','A plateia subiu nas grades: ninguém tinha visto força assim.','“Muralha não se atravessa”, ele grunhiu. “Muralha se respeita.”','O sol nasceu atrás dos prédios, pequeno perto dele.','Bruno “Muralha”, campeão do Alpha Strike. A noite bateu numa parede.'],
- 3:['O Redoinho do Bastão parou no ar. Viktor já estava no chão.','Mei Lin girou o bastão e o apoiou no ombro, serena.','A plateia fez silêncio, depois aplaudiu de pé.','“Distância também é uma arma”, ela disse. “E paciência, outra.”','A primeira luz do dia tocou a ponta do bastão.','Mei Lin, campeã do Alpha Strike. A noite foi vencida com elegância.'],
- 4:['A Chuva de Socos terminou. Viktor cambaleou e caiu de costas.','Dante baixou a guarda pela primeira vez na noite inteira.','A plateia contava os socos em coro, sem acreditar.','“Velocidade, meu amigo”, ele riu. “Você nem viu.”','O amanhecer chegou e ele ainda estava de luvas levantadas.','Dante, campeão do Alpha Strike. A noite foi nocauteada em sequência.'],
- 5:['O Chute Tornado girou sobre a rua e Viktor desabou.','Sakura pousou leve, como se nada tivesse acontecido.','A plateia gritou o nome dela até perder a voz.','“Alto demais para você”, ela provocou, sorrindo.','O sol nasceu e o céu ficou rosa, da cor da fita dela.','Sakura, campeã do Alpha Strike. A noite aprendeu a voar.']};
+ 0:['A última Onda do Punho apagou o neon da rua. Viktor caiu, e o silêncio durou um segundo inteiro.','Rafael olhou as próprias mãos. Anos de treino cabiam naquele instante.','A plateia explodiu. “FAÍSCA! FAÍSCA!” ecoou entre os prédios.','Na porta da academia do bairro, ele tirou as luvas vermelhas e sorriu por baixo da barba. A dívida estava paga.','Ao amanhecer, Rafael reabriu a academia. Os alunos voltaram, um por um.','Rafael “Faísca”, campeão do Alpha Strike. A noite, enfim, tinha dono novo.'],
+ 1:['O Giro da Roda derrubou Viktor no meio da rua. A ginga venceu a força bruta.','Ayana respirou fundo, tranças balançando, coração no ritmo do berimbau que só ela ouvia.','A plateia entrou na roda, batendo palma no ritmo do berimbau.','“A rua é de quem dança nela”, ela disse, rindo.','Quando o sol nasceu, crianças e mestres já jogavam capoeira na praça livre.','Ayana, campeã do Alpha Strike. A noite aprendeu a gingar.'],
+ 2:['O Agarrão da Muralha levantou Viktor do chão. E a rua tremeu quando ele caiu.','Bruno soltou o rugido que guardava havia anos.','A plateia subiu nas grades: ninguém tinha visto força assim. O cinturão voltou para o ombro dele.','“Muralha não se atravessa”, ele grunhiu. “Muralha se respeita.”','Ao amanhecer, Bruno reabriu o galpão. Dívida paga, cinturão em casa.','Bruno “Muralha”, campeão do Alpha Strike. A noite bateu numa parede.'],
+ 3:['O Redoinho do Bastão parou no ar. Viktor já estava no chão.','Mei Lin girou o bastão e o apoiou no ombro, serena.','Os mais velhos do templo se curvaram. Depois, a plateia aplaudiu de pé.','“Distância também é uma arma”, ela disse. “E paciência, outra.”','Ao amanhecer, o templo reabriu: crianças treinando com o bastão, como o avô ensinava.','Mei Lin, campeã do Alpha Strike. A noite foi vencida com elegância.'],
+ 4:['A Chuva de Socos terminou. Viktor cambaleou e caiu de costas.','Dante baixou a guarda pela primeira vez na noite inteira.','A plateia gritava o nome dele. A carreira que Viktor tentou enterrar estava de volta.','“Velocidade, meu amigo”, ele riu. “Você nem viu.”','Ao amanhecer, Dante já treinava a molecada na academia reaberta.','Dante, campeão do Alpha Strike. A noite foi nocauteada em sequência.'],
+ 5:['O Chute Tornado girou sobre a rua e Viktor desabou.','Sakura pousou leve, como se nada tivesse acontecido.','A plateia gritou o nome dela entre as cerejeiras, até perder a voz.','“Alto demais para você”, ela provocou, sorrindo.','Ao amanhecer, Sakura tomou chá com a avó no jardim recuperado, pétalas caindo.','Sakura, campeã do Alpha Strike. A noite aprendeu a voar.']};
 function startEnding(){
+ endingChar=playerChar;
+ records.lastChampion=playerChar;
  if(arcadeStartMs){
    const ms=Date.now()-arcadeStartMs;
    if(!records.bestArcadeMs||ms<records.bestArcadeMs)records.bestArcadeMs=ms;
-   grantTitle('Campeão do Arcade');saveRecords();arcadeStartMs=0;
+   arcadeStartMs=0;
  }
+ grantTitle('Campeão do Arcade');saveRecords();
  endSlide=0;show('ending');renderEnding();crowdReact('ko',1,400);sfx('ko');
 }
+function reverFinal(){
+ if(records.lastChampion<0)return;
+ initAudio();endingChar=records.lastChampion;endSlide=0;show('ending');renderEnding();
+}
 function renderEnding(){
- const ch=CHARS[playerChar],slides=ENDINGS[playerChar];
+ const ch=CHARS[endingChar],slides=ENDINGS[endingChar];
  const last=endSlide>=slides.length-1;
- $('endArt').style.backgroundImage='url('+(endSlide>=3?'amanhecer.png':'arena.png')+')';
- const spr=$('endSprite');
- spr.style.backgroundImage='url('+ch.sprite+'.png)';
- const pose=[15,0,9,15,0,15][endSlide]||15;
- spr.style.backgroundPosition=((pose%4)*33.333)+'% '+(Math.floor(pose/4)*33.333)+'%';
- $('endTitle').textContent=last?ch.name+' — CAMPEÃO DO ALPHA STRIKE':'ALPHA STRIKE — FINAL';
+ const art=$('endArt');
+ // folha de arte própria do campeão: 6 ilustrações únicas (3x2), uma por slide
+ art.style.backgroundImage='url(ending-'+ch.sprite+'.jpg)';
+ const aw=art.clientWidth||innerWidth,ah=art.clientHeight||innerHeight;
+ const sc=Math.max(aw/384,ah/384); // painel 384x384 cobre a tela sem deformar
+ art.style.backgroundSize=(1152*sc)+'px '+(768*sc)+'px';
+ art.style.backgroundPosition=(-(endSlide%3)*384*sc+(aw-384*sc)/2)+'px '+(-Math.floor(endSlide/3)*384*sc+(ah-384*sc)*0.22)+'px';
+ $('endSprite').style.display='none';
+ $('endLogo').style.display=last?'block':'none'; // fechamento com a logo
+ $('endTitle').textContent=last?ch.name+' — '+([1,3,5].includes(endingChar)?'CAMPEÃ':'CAMPEÃO')+' DO ALPHA STRIKE':'ALPHA STRIKE — FINAL DE '+ch.name;
  $('endText').textContent=slides[endSlide];
  $('endCount').textContent=(endSlide+1)+' / '+slides.length;
  $('btnEndNext').textContent=last?'VOLTAR AO MENU':'CONTINUAR ▶';
@@ -862,7 +999,7 @@ function dust(x,n,dir){
 }
 function tryDash(f,foe,dir){
  if(phase!=='fight'||!f.onGround||f.dashCd>0||f.dashT>0)return false;
- if(['attack','hurt','down','land','ko','win'].includes(f.state))return false;
+ if(['attack','hurt','down','land','ko','win','dizzy','grabbed'].includes(f.state))return false;
  f.dashT=13;f.dashDir=dir;f.dashCd=30;f.state='dash';f.stateT=0;f.crouch=false;f.blocking=false;
  if(dir!==f.face)f.invulnT=Math.max(f.invulnT,9); // backdash: ~0.15s invencível
  sfx('dash');dust(f.x,7,dir);
@@ -871,6 +1008,7 @@ function tryDash(f,foe,dir){
 function canAct(f){return f.onGround&&['idle','walk','block','dash'].includes(f.state);}
 function decideMove(f,buf){
  if(buf.kind==='bothBtn'||buf.kind==='throw')return buf.kind;
+ if(f.dashT>0&&buf.kind==='punch'&&f.onGround)return 'dashPunch';
  if(!f.onGround)return buf.kind; // vira airPunch/airKick no startAttack
  const step=f.chainStep,seq=f.seq;
  if(step===0){
@@ -913,25 +1051,27 @@ function recordPresses(f,foe,inp){
    if(f.bufQ.length>4)f.bufQ.shift();
  }
  if(inp.special)f.bufSpecial=time;
- if(inp.dashDir)tryDash(f,foe,inp.dashDir);
+ if(inp.dashDir){if(!tryDash(f,foe,inp.dashDir))f.dashBuf={dir:inp.dashDir,t:time};}
 }
 function executeBuffered(f,foe){
- f.bufQ=f.bufQ.filter(b=>time-b.t<=36); // buffer ~600ms, não perde aperto na animação
+ f.bufQ=f.bufQ.filter(b=>time-b.t<=42); // buffer ~700ms, não perde aperto na animação
  // cancelar o golpe final do combo em ESPECIAL
  if(f.state==='attack'&&FINAL_MOVES[f.atk]&&f.onGround&&f.stateT>=ATK[f.atk].end-4&&time-f.bufSpecial<=34){
    f.bufSpecial=-99;f.state='idle';const ok=startAttack(f,'special',foe);
    if(ok){f.seq='';f.chainStep=0;}return;
  }
- if(time-f.bufSpecial<=30&&canAct(f)&&f.dashT===0){
+ if(time-f.bufSpecial<=40&&canAct(f)&&f.dashT===0){
    f.bufSpecial=-99;if(startAttack(f,'special',foe)){f.seq='';f.chainStep=0;}return;
  }
  if(!f.bufQ.length)return;
  const airAct=!f.onGround&&(f.state==='jump'||f.state==='idle')&&!f.airAtkDone;
  const chainWindow=f.state==='attack'&&f.onGround&&f.atk&&!ATK[f.atk].air&&
    (!FINAL_MOVES[f.atk]||f.atk==='spinKick')&&f.chainStep<3&&
-   (f.stateT>=ATK[f.atk].end-2||(f.atkHitDone&&f.stateT>=ATK[f.atk].start+6));
+   (f.stateT>=ATK[f.atk].end-6||(f.atkHitDone&&f.stateT>=ATK[f.atk].start+4));
  if(!canAct(f)&&!airAct&&!chainWindow)return;
  const buf=f.bufQ.shift();
+ if(buf.kind==='throw'||buf.kind==='bothBtn')
+   buf.kind=(f.onGround&&Math.abs(foe.x-f.x)<=throwRange(f)+16&&foe.onGround&&foe.state!=='down')?'throw':'bothBtn';
  const mv=decideMove(f,buf),step=f.chainStep;
  if(step>=1&&f.onGround){ // passo do combo: acompanha o rival empurrado, sem teleporte
    const gap=Math.abs(foe.x-f.x);
@@ -949,10 +1089,17 @@ function breakGrab(att,def){
 }
 function updateFighter(f,foe,inp,dt){
  f.stateT+=dt;f.flash=Math.max(0,f.flash-dt);f.counterT=Math.max(0,f.counterT-dt);
+ f.dizzyCd=Math.max(0,f.dizzyCd-dt);
+ if(f.state!=='dizzy')f.stunMeter=Math.max(0,f.stunMeter-0.055*dt); // esvazia com o tempo
+ if(f.state==='dizzy'){f.dizzyT-=dt;
+   if(f.dizzyT<=0&&f.hp>0){f.state='idle';f.stateT=0;f.invulnT=Math.max(f.invulnT,10);}}
  f.throwCd=Math.max(0,f.throwCd-dt);
  if(f.state==='grabbed'){ // posição controlada por quem agarrou; só tenta escapar
    if(inp.punch)f.breakPresses++;
    const att=f.grabbedBy;
+   if(!att||att.state!=='attack'||att.atk!=='throw'){ // atacante interrompido: solta sem travar
+     f.state='idle';f.stateT=0;f.grabbedBy=null;f.y=GROUND;f.onGround=true;f.throwRot=0;f.vx=0;return;
+   }
    if(att&&((f.isPlayer&&f.breakPresses>=2&&f.stateT<22)||(f.grabBreakAt>0&&f.stateT>=f.grabBreakAt&&f.stateT<22)))
      breakGrab(att,f);
    return;
@@ -966,10 +1113,11 @@ function updateFighter(f,foe,inp,dt){
    f.y+=f.vy*dt;f.vy+=0.85*dt;
    if(f.throwRotVel)f.throwRot+=f.throwRotVel*dt;
    if(f.y>=GROUND){
+     if(f.vy>9&&f.state!=='down'&&f.state!=='ko')sfx('landSoft');
      f.y=GROUND;f.vy=0;f.onGround=true;f.airAtkDone=false;f.squash=1;dust(f.x,5,0);
      if(f.throwDmg>0&&f.state==='down'){ // caiu do arremesso: dano e baque no chão
        const att=f.thrownBy,dmg=f.throwDmg;f.throwDmg=0;f.thrownBy=null;f.throwRot=0;f.throwRotVel=0;
-       f.hp=Math.max(0,f.hp-dmg);f.flash=6;dust(f.x,16,0);
+       f.hp=Math.max(0,f.hp-dmg);f.flash=6;dust(f.x,16,0);if(f.dizzyCd<=0)f.stunMeter+=dmg*1.15;
        sfx('throwLand');shake=Math.max(shake,11);hitstop=Math.max(hitstop,5);
        addFloater(f.x,f.y-120,'-'+dmg,'#ff8a5c');
        sparks(f.x,GROUND-14,'#d8c4aa',18,5);
@@ -1005,7 +1153,8 @@ function updateFighter(f,foe,inp,dt){
  if(f.state==='block'&&f.stateT>=9)f.state='idle';
  if(f.state==='land'){f.landT-=dt;if(f.landT<=0)f.state='idle';}
  if(f.state==='down'&&f.onGround){f.downT-=dt;
-   if(f.downT<=0){f.state='land';f.landT=15;f.stateT=0;f.invulnT=Math.max(f.invulnT,15);f.squash=0.8;}}
+   if(f.downT<=0){f.state='land';f.landT=15;f.stateT=0;f.invulnT=Math.max(f.invulnT,15);f.squash=0.8;
+     if(f.hp>0&&phase==='fight'&&Math.random()<0.75)say(f,f.char.getupLine,95);}}
  if(f.state==='attack'&&f.atk==='throw'&&foe.state==='grabbed'&&foe.grabbedBy===f){
    const bruno=f.char.style==='wrestling';
    if(f.stateT<30){ // levanta girando por cima do ombro
@@ -1029,10 +1178,12 @@ function updateFighter(f,foe,inp,dt){
    tryHit(f,foe);
    if(f.stateT>=(f.durOverride||ATK[f.atk].dur)){f.state=f.onGround?'idle':'jump';f.atk=null;f.durOverride=0;}
  }
- if(phase==='fight')executeBuffered(f,foe);
+ if(phase==='fight'){executeBuffered(f,foe);
+   if(f.dashBuf){if(time-f.dashBuf.t>20)f.dashBuf=null;
+     else if(tryDash(f,foe,f.dashBuf.dir))f.dashBuf=null;}}
  if(time-f.seqLastT>38&&f.state!=='attack'){f.seq='';f.chainStep=0;}
  // virar de lado suave
- if(!['attack','down','ko','grabbed'].includes(f.state)&&phase==='fight')f.face=foe.x>=f.x?1:-1;
+ if(!['attack','down','ko','grabbed','dizzy'].includes(f.state)&&phase==='fight')f.face=foe.x>=f.x?1:-1;
  f.faceVis+=(f.face-f.faceVis)*Math.min(1,0.3*dt);
  f.squash*=Math.pow(0.85,dt);
  if(phase!=='fight')return;
@@ -1043,7 +1194,7 @@ function updateFighter(f,foe,inp,dt){
  f.wasBlocking=f.blocking;
  f.crouch=!!inp.down&&f.onGround&&f.dashT<=0;
  if(inp.upPressed)f.jumpBuf=9;else f.jumpBuf=Math.max(0,f.jumpBuf-dt);
- if((inp.up||f.jumpBuf>0)&&f.onGround&&!f.crouch&&f.dashT<=0){
+ if(f.jumpBuf>0&&f.onGround&&!f.crouch&&f.dashT<=0){
    f.jumpBuf=0;
    f.vy=-15.5;f.onGround=false;f.state='jump';f.stateT=0;f.squash=-0.9;f.airAtkDone=false;
    f.vx=(inp.right?4.2:inp.left?-4.2:0);sfx('jump');dust(f.x,4,0);return;
@@ -1064,12 +1215,14 @@ function separate(){
  if(Math.abs(d)<min&&Math.abs(P.y-C.y)<120){
    const push=(min-Math.abs(d))/2*(d>=0?1:-1);
    P.x=clamp(P.x-push,64,W-64);C.x=clamp(C.x+push,64,W-64);
+   const d2=C.x-P.x;
+   if(Math.abs(d2)<min){if(P.x<=65)C.x=clamp(P.x+min,64,W-64);else if(C.x>=W-65)P.x=clamp(C.x-min,64,W-64);}
  }
 }
 function cpuScript(steps){C.aiScript=steps;C.aiScriptT=0;}
 function cpuInput(){
  const inp={left:false,right:false,up:false,down:false,block:false,punch:false,kick:false,special:false,dashDir:0};
- if(phase!=='fight'||cpuMode==='off')return inp;
+ if(phase!=='fight'||cpuMode==='off'||C.state==='dizzy')return inp;
  if(cpuMode==='block'){inp.block=true;return inp;}
  const dist=Math.abs(P.x-C.x),dir=P.x>C.x?1:-1,toward=dir>0?'right':'left',away=dir>0?'left':'right';
  // script de combo/dash/voadora em andamento
@@ -1148,6 +1301,7 @@ function cpuInputStep(inp){ // executa o 1º passo do script recém-criado
  return inp;
 }
 function updateFight(dt){
+ if(speech){speech.t+=dt;if(speech.t>speech.dur)speech=null;}
  if(specFx){specFx.t+=dt;if(specFx.t>specFx.dur)specFx=null;}
  const introF=(P&&P.specIntro>0)?P:((C&&C.specIntro>0)?C:null);
  if(introF){introF.specIntro-=dt;return;} // close cinematográfico antes do impacto
@@ -1167,7 +1321,7 @@ function updateFight(dt){
  }
  if(phase==='taunt'){
    const ti=playerInput();
-   if(ti.punch||ti.kick||ti.special||ti.upPressed||phaseT>105){
+   if(ti.punch||ti.kick||ti.special||ti.upPressed||phaseT>165){
      tauntStep++;phaseT=0;
      if(tauntStep===1){P.state='idle';C.state='win';}
      else{P.state='idle';C.state='idle';startRound();return;}
@@ -1190,7 +1344,7 @@ function updateFight(dt){
  for(const pr of projectiles){
    pr.x+=pr.vx*dt;pr.t+=dt;
    const def=pr.owner===P?C:P;
-   if(Math.abs(pr.x-def.x)<44&&Math.abs(pr.y-(def.y-120))<95&&phase==='fight'){
+   if(Math.abs(pr.x-def.x)<44&&Math.abs(pr.y-(def.y-120))<95&&phase==='fight'&&!['down','ko','grabbed'].includes(def.state)){
      pr.dead=true;applyHit(pr.owner,def,'special');
    }
    if(pr.x<20||pr.x>W-20)pr.dead=true;
@@ -1231,6 +1385,7 @@ function poseInfo(f){
  if(f.state==='down')return POSE.down;
  if(f.state==='win')return POSE.win;
  if(f.state==='hurt')return POSE.hurt;
+ if(f.state==='dizzy')return POSE.idle;
  if(f.state==='land')return POSE.getup; // levantar em pé, nunca pose agachada
  if(f.state==='attack'){
    const a=f.atk;
@@ -1290,6 +1445,7 @@ function drawSpriteFighter(f,opt){
  ctx.imageSmoothingEnabled=false;
  if(opt.alpha!==undefined)ctx.globalAlpha=opt.alpha;
  ctx.translate(px,0);
+ if(f.state==='dizzy'&&!opt.still){ctx.translate(0,py);ctx.rotate(Math.sin(time*0.17)*0.075);ctx.translate(0,-py);}
  if(f.throwRot){ctx.translate(0,py-132*f.char.scale*mul);ctx.rotate(f.throwRot);ctx.translate(0,-(py-132*f.char.scale*mul));}
  ctx.scale(dir,1);
  const dx=-141*f.char.scale*mul;
@@ -1306,7 +1462,8 @@ function drawSpriteFighter(f,opt){
  if(f.state==='attack'&&['punch','airPunch','dashPunch','energyPunch','kick','airKick','strongKick','spinKick','sweep'].includes(f.atk)&&!opt.still){
    const isPunch=['punch','airPunch','dashPunch','energyPunch'].includes(f.atk);
    const prog=clamp(f.stateT/ATK[f.atk].dur,0,1);
-   const aa=Math.sin(prog*Math.PI);
+   const inActive=f.stateT>=ATK[f.atk].start-3&&f.stateT<=ATK[f.atk].end+3;
+   const aa=inActive?Math.sin(clamp((f.stateT-(ATK[f.atk].start-3))/((ATK[f.atk].end+3)-(ATK[f.atk].start-3)),0,1)*Math.PI):0;
    if(aa>0.18){
      const cy2=isPunch?dy+118*f.char.scale:dy+152*f.char.scale;
      const r2=(isPunch?96:116)*f.char.scale;
@@ -1317,8 +1474,8 @@ function drawSpriteFighter(f,opt){
      const dirS=end>start?1:-1;
      for(let tr=0;tr<3;tr++){
        const a0=cur-dirS*(0.95-tr*0.24);
-       ctx.strokeStyle=(f.atkSide?'rgba(125,215,255,':'rgba(255,228,92,')+((0.95-tr*0.26)*aa)+')';
-       ctx.lineWidth=11-tr*3;
+       ctx.strokeStyle=(f.atkSide?'rgba(125,215,255,':'rgba(255,228,92,')+((0.62-tr*0.18)*aa)+')';
+       ctx.lineWidth=8-tr*2.4;
        ctx.beginPath();ctx.arc(2*f.char.scale,cy2,r2-tr*14,a0,cur,f.atkSide?true:false);ctx.stroke();
      }
      ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,'+(0.75*aa)+')';
@@ -1495,9 +1652,15 @@ function drawBackground(){
  if(im.complete&&im.naturalWidth){
    ctx.imageSmoothingEnabled=false;
    ctx.drawImage(im,0,0,W,H);
-   // brilho vivo dos postes (blocos de pixel, sem borrar)
-   ctx.fillStyle='rgba(255,232,175,'+(0.10+0.04*Math.sin(time*0.3))+')';
-   ctx.fillRect(28,96,64,64);ctx.fillRect(W-92,96,64,64);
+   // brilho vivo dos postes: halo radial suave (nunca quadrado piscando)
+   for(const lx of[60,W-60]){
+     const gl=ctx.createRadialGradient(lx,128,4,lx,128,86);
+     const ga=0.16+0.05*Math.sin(time*0.3);
+     gl.addColorStop(0,'rgba(255,232,175,'+ga+')');
+     gl.addColorStop(0.55,'rgba(255,220,150,'+(ga*0.42)+')');
+     gl.addColorStop(1,'rgba(255,220,150,0)');
+     ctx.fillStyle=gl;ctx.beginPath();ctx.arc(lx,128,86,0,7);ctx.fill();
+   }
    drawCrowd();
    // vinheta leve
    const vg=ctx.createRadialGradient(W/2,H/2,H*0.46,W/2,H/2,H*1.02);
@@ -2341,6 +2504,8 @@ function drawProjectiles(){
 function drawParticles(){
  for(const p of particles){
    ctx.globalAlpha=1-p.t/p.life;
+   if(p.star){ctx.strokeStyle=p.color;ctx.lineWidth=2.6;ctx.lineCap='round';
+     ctx.beginPath();ctx.moveTo(p.x-p.vx*1.7,p.y-p.vy*1.7);ctx.lineTo(p.x,p.y);ctx.stroke();continue;}
    if(p.ring){ctx.strokeStyle=p.color;ctx.lineWidth=5;
      ctx.beginPath();ctx.arc(p.x,p.y,p.r+p.t*4.2,0,7);ctx.stroke();continue;}
    ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}
@@ -2382,7 +2547,7 @@ function drawSpeech(f,text){
  const words=text.split(' ');const lines=[];let line='';
  for(const w of words){if(ctx.measureText(line+' '+w).width>250&&line){lines.push(line);line=w;}else line=line?line+' '+w:w;}
  if(line)lines.push(line);
- const bw=286,bh=30+lines.length*25;
+ const bw=286,bh=44+lines.length*25;
  const visL=-VIEW.ox/VIEW.scale,visR=visL+VIEW.w/VIEW.scale;
  const bx=clamp(f.x-bw/2,Math.max(10,visL+8),Math.min(W-bw-10,visR-bw-8)),by=Math.max(86,f.y-352);
  ctx.fillStyle='rgba(255,250,238,.96)';
@@ -2394,8 +2559,10 @@ function drawSpeech(f,text){
  ctx.moveTo(tx-13,by+bh-2);ctx.lineTo(tx+13,by+bh-2);ctx.lineTo(tx,by+bh+20);ctx.closePath();ctx.fill();
  ctx.strokeStyle='#1a0b2e';ctx.beginPath();
  ctx.moveTo(tx-13,by+bh-2);ctx.lineTo(tx,by+bh+20);ctx.lineTo(tx+13,by+bh-2);ctx.stroke();
- ctx.fillStyle='#241040';ctx.textAlign='center';
- lines.forEach((l,i)=>ctx.fillText(l,bx+bw/2,by+32+i*25));
+ ctx.fillStyle='#c21807';ctx.textAlign='center';ctx.font='bold 14px Verdana';
+ ctx.fillText(f.char.name,bx+bw/2,by+20);
+ ctx.fillStyle='#241040';ctx.font='bold 19px Verdana';
+ lines.forEach((l,i)=>ctx.fillText(l,bx+bw/2,by+46+i*25));
  ctx.restore();
 }
 function drawHUD(u,barW,meterW){
@@ -2499,6 +2666,18 @@ function draw(){
    drawFighter(order[0]);drawFighter(order[1]);
  }
  drawProjectiles();drawParticles();drawSpecialFx();
+ for(const f of[P,C])if(f&&f.state==='dizzy'&&screen==='fight'){ // estrelinhas clássicas
+   for(let i=0;i<5;i++){
+     const a=time*0.16+i/5*Math.PI*2;
+     const sx=f.x+Math.cos(a)*46,sy=f.y-252+Math.sin(a)*13;
+     ctx.save();ctx.translate(sx,sy);ctx.rotate(a*1.4);
+     ctx.fillStyle='#ffe45c';ctx.strokeStyle='#c21807';ctx.lineWidth=1.6;
+     ctx.beginPath();
+     for(let k=0;k<10;k++){const r=k%2?4.5:10.5,aa=k/10*Math.PI*2-Math.PI/2;
+       const vx=Math.cos(aa)*r,vy=Math.sin(aa)*r;k?ctx.lineTo(vx,vy):ctx.moveTo(vx,vy);}
+     ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+   }
+ }
  for(const fl of floaters){
    ctx.globalAlpha=1-fl.t/55;ctx.font='bold 17px Verdana';ctx.textAlign='center';
    ctx.fillStyle=fl.color;ctx.shadowColor='#000';ctx.shadowBlur=3;
@@ -2514,10 +2693,14 @@ function draw(){
    drawHUD(u,portrait?300:372,portrait?185:250);
    ctx.setTransform(VIEW.dpr*VIEW.scale,0,0,VIEW.dpr*VIEW.scale,VIEW.dpr*VIEW.ox,VIEW.dpr*VIEW.oy);
  }
- if(screen==='fight'&&phase==='taunt'&&P&&C)
+ if(screen==='fight'&&phase==='taunt'&&P&&C){
    drawSpeech(tauntStep===0?P:C,(tauntStep===0?P:C).char.taunt);
- if(screen==='fight'&&phase==='roundEnd'&&P&&C)
-   {const wf=P.state==='win'?P:C;drawSpeech(wf,wf.char.winLine);}
+   ctx.save();ctx.font='bold 15px Verdana';ctx.textAlign='center';
+   ctx.fillStyle='rgba(255,233,176,.9)';ctx.shadowColor='#000';ctx.shadowBlur=3;
+   ctx.fillText(tauntStep===0?'Seu lutador provoca — toque num golpe para continuar':'O oponente responde — toque num golpe para lutar',W/2,H-88);
+   ctx.restore();
+ }
+ else if(screen==='fight'&&speech&&P&&C&&!specFx)drawSpeech(speech.f,speech.text);
 }
 
 /* ---------- menus e laço principal ---------- */
@@ -2540,7 +2723,7 @@ function openSelect(){
  $('selectMode').textContent=gameMode==='arcade'?'MODO ARCADE — vença todos e encare o Viktor':'LUTA AVULSA — um oponente sorteado';
  show('select');menuFocus=0;paintFocus();
 }
-let introChar=0,introBoss=false;
+let introChar=0,introBoss=false,endingChar=0;
 function showIntro(charId,boss){
  introChar=charId;introBoss=!!boss;
  const ch=CHARS[charId];
@@ -2551,6 +2734,7 @@ function showIntro(charId,boss){
  $('introStyle').textContent=(boss?'⚠ CHEFE FINAL · ':'')+ch.desc+' · Especial: '+ch.specialName;
  $('introStory').textContent=ch.story;
  $('introMotive').textContent=ch.motive;
+ $('introSpeech').innerHTML='<b>'+ch.name+':</b> “'+ch.introLine+'”';
  show('intro');menuFocus=0;paintFocus();
 }
 function introGo(){initAudio();startMatch();}
@@ -2631,6 +2815,7 @@ document.addEventListener('fullscreenerror',()=>fsToast('O navegador bloqueou a 
 $('btnFsHome').onclick=toggleFullscreen;
 $('btnSoundHome').onclick=toggleSound;
 $('btnHowHome').onclick=()=>$('howPanel').classList.toggle('hidden');
+$('btnReverFinal').onclick=reverFinal;
 $('btnSoundPause').onclick=toggleSound;
 paintSound();
 $('btnFsPause').onclick=toggleFullscreen;
@@ -2673,7 +2858,7 @@ function frame(ts){
  draw();
  if(inputConsumed){pressed={};inputConsumed=false;} // aperto durante o hitstop não se perde
 }
-resizeCanvas();show('home');paintFocus();paintRecords();
+resizeCanvas();show('home');paintFocus();paintRecords();initAudio();paintSoundHint();
 requestAnimationFrame(frame);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.__game={get screen(){return screen;},get P(){return P;},get C(){return C;},
@@ -2692,7 +2877,11 @@ window.__game={get screen(){return screen;},get P(){return P;},get C(){return C;
  get records(){return records;},get soundOn(){return soundOn;},showIntro,introGo,
  bases:()=>({POSE_BASE,ALT_BASE}),skipTaunt:()=>{if(phase==='taunt'){phaseT=999;}},
  setSpecT:t=>{if(specFx)specFx.t=t;},toggleSound,toggleFullscreen,setChars:(a,b)=>{playerChar=a;cpuChar=b;},
- crowdMoodSet:m=>{crowdMood=m;crowdLevel=1;crowdT=999;},get view(){return VIEW;},get ground(){return GROUND;},resizeCanvas};
+ crowdMoodSet:m=>{crowdMood=m;crowdLevel=1;crowdT=999;},get view(){return VIEW;},get ground(){return GROUND;},resizeCanvas,
+ get musicKey(){return musicKey;},get speech(){return speech;},say,
+ get endingChar(){return endingChar;},startEnding,reverFinal,renderEnding,
+ setEnding:(c,slide)=>{endingChar=c;endSlide=slide||0;show('ending');renderEnding();},
+ audioState:()=>AC?AC.state:'none',initAudio};
 window.__crowd={get mood(){return crowdMood;},get level(){return crowdLevel;},get audio(){return crowdStats;},
  get confetti(){return confetti.length;},react:crowdReact};
 </script>
