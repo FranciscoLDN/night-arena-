@@ -171,6 +171,52 @@ body.fighting #btnPause{display:block}
  #scrHome .hint{display:none}
  #scrHome .combos{font-size:9.5px;line-height:1.3;padding:4px 8px;max-width:min(290px,38vw)}
 }
+/* v9: controles estilo Street Fighter mobile — joystick analógico translúcido
+   à esquerda, botões circulares coloridos translúcidos à direita */
+#controls{position:absolute;left:0;right:0;bottom:0;pointer-events:none;padding:0;z-index:6}
+body.fighting #controls{display:block}
+#joy{position:absolute;left:14px;bottom:calc(12px + env(safe-area-inset-bottom));width:138px;height:138px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,255,255,.10) 0 38%,rgba(20,10,40,.28) 62%,rgba(255,255,255,.16) 100%);
+ border:2px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+#joy .jarr{position:absolute;color:rgba(255,255,255,.55);font-size:17px;line-height:1;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#joy .jarr.u{top:5px;left:50%;transform:translateX(-50%)}
+#joy .jarr.d{bottom:5px;left:50%;transform:translateX(-50%)}
+#joy .jarr.l{left:7px;top:50%;transform:translateY(-50%)}
+#joy .jarr.r{right:7px;top:50%;transform:translateY(-50%)}
+#joyKnob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,rgba(255,190,150,.95),rgba(230,90,40,.82) 55%,rgba(150,35,10,.85));
+ border:2px solid rgba(255,220,190,.75);box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 -6px 12px rgba(0,0,0,.35);pointer-events:none}
+#joy.on{border-color:rgba(255,210,63,.8)}
+#atkCluster{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:196px;height:168px;pointer-events:none}
+#atkCluster .cbtn{position:absolute;pointer-events:auto;border-radius:50%;color:#fff;font-weight:bold;line-height:1.05;
+ text-shadow:0 1px 3px rgba(0,0,0,.75);box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 -7px 14px rgba(0,0,0,.30),inset 0 6px 10px rgba(255,255,255,.28)}
+#atkCluster .cbtn b{display:block;font-size:26px}
+#atkCluster .cbtn span{display:block;font-size:9.5px;letter-spacing:.4px}
+#controls #btnPunch{right:78px;bottom:64px;width:76px;height:76px;background:radial-gradient(circle at 35% 30%,rgba(150,255,170,.72),rgba(30,170,70,.62) 60%,rgba(10,110,45,.68));border:2px solid rgba(190,255,205,.8)}
+#controls #btnKick{right:84px;bottom:0;width:72px;height:72px;background:radial-gradient(circle at 35% 30%,rgba(150,255,170,.72),rgba(25,155,65,.62) 60%,rgba(8,100,40,.68));border:2px solid rgba(190,255,205,.8)}
+#controls #btnSpecial{right:8px;bottom:104px;width:60px;height:60px;background:radial-gradient(circle at 35% 30%,rgba(255,240,170,.78),rgba(245,180,30,.66) 60%,rgba(190,120,5,.7));border:2px solid rgba(255,240,190,.85)}
+#controls #btnSpecial b{font-size:20px}
+#controls #btnBlock{right:2px;bottom:26px;width:66px;height:66px;background:radial-gradient(circle at 35% 30%,rgba(170,225,255,.74),rgba(40,130,230,.62) 60%,rgba(15,80,170,.68));border:2px solid rgba(200,235,255,.85)}
+#controls #btnBlock b{font-size:22px}
+#atkCluster .cbtn.on{filter:brightness(1.45);transform:scale(.93)}
+@media (orientation:portrait){
+ #joy{width:min(36vw,150px);height:min(36vw,150px);left:10px}
+ #joyKnob{width:min(16vw,64px);height:min(16vw,64px);margin:calc(min(16vw,64px)/-2) 0 0 calc(min(16vw,64px)/-2)}
+ #atkCluster{width:min(52vw,210px);height:min(45vw,180px);right:6px}
+ #controls #btnPunch{width:min(20vw,80px);height:min(20vw,80px);right:40%;bottom:38%}
+ #controls #btnKick{width:min(19vw,76px);height:min(19vw,76px);right:43%;bottom:0}
+ #controls #btnSpecial{width:min(16vw,64px);height:min(16vw,64px);right:3%;bottom:62%}
+ #controls #btnBlock{width:min(17.5vw,70px);height:min(17.5vw,70px);right:0;bottom:16%}
+}
+@media (max-height:430px) and (orientation:landscape){
+ #joy{width:118px;height:118px;left:10px;bottom:8px}
+ #joyKnob{width:52px;height:52px;margin:-26px 0 0 -26px}
+ #atkCluster{width:176px;height:148px;right:6px;bottom:6px}
+ #controls #btnPunch{width:68px;height:68px;right:70px;bottom:56px}
+ #controls #btnKick{width:64px;height:64px;right:76px}
+ #controls #btnSpecial{width:54px;height:54px;bottom:92px}
+ #controls #btnBlock{width:60px;height:60px;bottom:22px}
+}
 </style>
 </head>
 <body>
@@ -194,12 +240,12 @@ body.fighting #btnPause{display:block}
         <button id="btnReverFinal" class="smallbtn" style="display:none">★ REVER FINAL</button>
       </div>
       <div id="howPanel" class="hidden">
-      <div class="hint">Celular: botões na tela &nbsp;•&nbsp; Teclado: setas + J soco, K chute, L especial, S agachar<br>Controle Bluetooth/USB: analógico ou setas, X soco, A chute, Y especial, B defesa, Start pausa</div>
+      <div class="hint">Celular: joystick à esquerda (mover, ▲ pular, ▼ agachar) e botões P soco, K chute, SP especial, 🛡 defesa &nbsp;•&nbsp; Teclado: setas + J soco, K chute, L especial, S agachar<br>Controle Bluetooth/USB: analógico ou setas, X soco, A chute, Y especial, B defesa, Start pausa</div>
       <div class="combos">
         <b>COMBINAÇÕES</b> &nbsp; SOCO·SOCO·CHUTE &nbsp;•&nbsp; CHUTE·CHUTE giratório &nbsp;•&nbsp; SOCO+CHUTE juntos &nbsp;•&nbsp; frente+SOCO &nbsp;•&nbsp; agachar+CHUTE = rasteira<br>
         10 lutadores, cada um com especial próprio &nbsp;•&nbsp; fim do combo + ESPECIAL cancela no especial<br>
-        <b>DASH:</b> toque 2× rápido ◀ ou ▶ &nbsp;•&nbsp; <b>VOADORA:</b> no ar, aperte CHUTE<br>
-        <b>AGARRAR E JOGAR:</b> perto do rival, SOCO+CHUTE juntos ou segure DEFESA e aperte SOCO — joga o rival para o outro lado e vence a defesa. Escape pulando, afastando ou apertando SOCO rápido
+        <b>DASH:</b> empurre o joystick 2× rápido para o lado (ou toque 2× ◀/▶ no teclado) &nbsp;•&nbsp; <b>VOADORA:</b> no ar, aperte K<br>
+        <b>AGARRAR E JOGAR:</b> perto do rival, P+K juntos ou segure 🛡 DEFESA e aperte P — joga o rival para o outro lado e vence a defesa. Escape pulando, afastando ou apertando SOCO rápido
       </div>
       </div>
       <div id="records" class="combos" style="display:none"></div>
@@ -256,17 +302,16 @@ body.fighting #btnPause{display:block}
   </div>
 
   <div id="controls">
-    <div class="cluster">
-      <button class="cbtn" data-k="left">◀</button>
-      <button class="cbtn" data-k="down">▼<br>AGACHAR</button>
-      <button class="cbtn" data-k="right">▶</button>
-      <button class="cbtn" data-k="up">▲<br>PULAR</button>
+    <div id="joy" aria-label="Joystick: mover, pular e agachar">
+      <span class="jarr u">▲</span><span class="jarr d">▼</span>
+      <span class="jarr l">◀</span><span class="jarr r">▶</span>
+      <div id="joyKnob"></div>
     </div>
-    <div class="cluster">
-      <button class="cbtn atk" data-k="block">DEFESA</button>
-      <button class="cbtn atk" data-k="punch" style="border-color:#ffd23f">SOCO</button>
-      <button class="cbtn atk" data-k="kick" style="border-color:#ff8a5c">CHUTE</button>
-      <button class="cbtn atk" data-k="special" style="border-color:#7dd7ff">ESPECIAL</button>
+    <div id="atkCluster">
+      <button class="cbtn atk" id="btnSpecial" data-k="special" aria-label="Especial"><b>SP</b><span>ESPECIAL</span></button>
+      <button class="cbtn atk" id="btnPunch" data-k="punch" aria-label="Soco"><b>P</b><span>SOCO</span></button>
+      <button class="cbtn atk" id="btnBlock" data-k="block" aria-label="Defesa"><b>🛡</b><span>DEFESA</span></button>
+      <button class="cbtn atk" id="btnKick" data-k="kick" aria-label="Chute"><b>K</b><span>CHUTE</span></button>
     </div>
   </div>
 </div>
@@ -455,7 +500,8 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>keys[e.code]=false);
 function clearInputs(){for(const k in keys)keys[k]=false;for(const k in touch)touch[k]=false;
- document.querySelectorAll('.cbtn.on').forEach(b=>b.classList.remove('on'));}
+ document.querySelectorAll('.cbtn.on').forEach(b=>b.classList.remove('on'));
+ if(typeof joyReset==='function')joyReset();}
 addEventListener('blur',clearInputs);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInputs();});
 // soltar o dedo fora do botão: captura implícita do ponteiro entrega o pointerup ao botão
@@ -470,6 +516,46 @@ document.querySelectorAll('.cbtn').forEach(b=>{
  b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off);b.addEventListener('lostpointercapture',off);
  b.addEventListener('contextmenu',e=>e.preventDefault());
 });
+/* joystick analógico virtual (v9): bola segue o dedo; direção vira
+   left/right/up/down no mesmo `touch` de sempre (multitouch com os botões,
+   cada ponteiro capturado no seu elemento). Empurrar 2× rápido p/ o lado
+   (soltar ao centro e empurrar de novo) = dash, igual ao toque duplo. */
+const joyEl=$('joy'),joyKnob=$('joyKnob');
+let joyPointer=null,joyVec={x:0,y:0};
+function joySet(dx,dy){
+ joyVec={x:dx,y:dy};
+ const r=joyEl.getBoundingClientRect(),rad=r.width*0.31;
+ joyKnob.style.transform='translate('+(dx*rad)+'px,'+(dy*rad)+'px)';
+ const nl=dx<-0.30,nr=dx>0.30,nu=dy<-0.52,nd=dy>0.52;
+ if(nl&&!touch.left)dirTap(-1);
+ if(nr&&!touch.right)dirTap(1);
+ if(nu&&!touch.up)pressed['touch_up']=true;
+ touch.left=nl;touch.right=nr;touch.up=nu;touch.down=nd;
+}
+function joyReset(){joyPointer=null;joyVec={x:0,y:0};
+ touch.left=touch.right=touch.up=touch.down=false;
+ if(joyKnob)joyKnob.style.transform='translate(0px,0px)';
+ if(joyEl)joyEl.classList.remove('on');}
+function joyMove(e){
+ const r=joyEl.getBoundingClientRect();
+ let dx=(e.clientX-(r.left+r.width/2))/(r.width/2);
+ let dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
+ const m=Math.hypot(dx,dy);
+ if(m>1){dx/=m;dy/=m;}
+ if(m<0.16){dx=0;dy=0;} // zona morta central
+ joySet(dx,dy);
+}
+joyEl.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();
+ if(joyPointer!==null)return;
+ joyPointer=e.pointerId;
+ try{joyEl.setPointerCapture(e.pointerId);}catch(err){}
+ joyEl.classList.add('on');joyMove(e);});
+joyEl.addEventListener('pointermove',e=>{if(e.pointerId!==joyPointer)return;e.preventDefault();joyMove(e);});
+const joyOff=e=>{if(e.pointerId!==joyPointer)return;e.preventDefault();joyReset();};
+joyEl.addEventListener('pointerup',joyOff);
+joyEl.addEventListener('pointercancel',joyOff);
+joyEl.addEventListener('lostpointercapture',joyOff);
+joyEl.addEventListener('contextmenu',e=>e.preventDefault());
 function padState(){
  const gps=navigator.getGamepads?navigator.getGamepads():[];let g=null;
  for(const x of gps)if(x&&x.connected){g=x;break;}
@@ -2705,14 +2791,6 @@ function drawSpeech(f,text){
 function drawHUD(u,barW,meterW){
  if(!P||!C)return;
  const SH=VIEW.h/(u||1),HW=VIEW.w/(u||1);
- if(phase==='fight'&&!throwHintDone&&P.onGround&&Math.abs(C.x-P.x)<170&&P.state!=='grabbed'){
-   ctx.save();ctx.globalAlpha=0.75+0.25*Math.sin(time*0.12);
-   ctx.font='bold '+(VIEW.w<VIEW.h?21:17)+'px "Courier New",monospace';ctx.textAlign='center';
-   ctx.fillStyle='rgba(8,3,18,.72)';const tw=ctx.measureText('PERTO: DEFESA + SOCO = AGARRAR E JOGAR').width;
-   ctx.fillRect(HW/2-tw/2-12,SH-(VIEW.w<VIEW.h?470:118),tw+24,30);
-   ctx.fillStyle='#ffd23f';ctx.fillText('PERTO: DEFESA + SOCO = AGARRAR E JOGAR',HW/2,SH-(VIEW.w<VIEW.h?449:97));
-   ctx.restore();
- }
  healthBar(26,24,barW,P,false);healthBar(HW-26-barW,24,barW,C,true);
  meterBar(26,56,meterW,P,false);meterBar(HW-26-meterW,56,meterW,C,true);
  ctx.font='bold 24px "Courier New",monospace';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=4;
